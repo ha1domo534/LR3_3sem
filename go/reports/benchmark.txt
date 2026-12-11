@@ -1,0 +1,18 @@
+goos: darwin
+goarch: arm64
+pkg: lr3/ds
+cpu: Apple A18 Pro
+BenchmarkArrayPushBack/100-6    	  628784	       549.3 ns/op	    4352 B/op	       5 allocs/op
+BenchmarkArrayPushBack/10000-6  	    5442	     73973 ns/op	  528645 B/op	      12 allocs/op
+BenchmarkArrayInsertFront/256-6 	   46470	      7749 ns/op	    9216 B/op	       6 allocs/op
+BenchmarkArrayInsertFront/4096-6         	     100	   3501002 ns/op	  135424 B/op	      10 allocs/op
+BenchmarkSinglyListPushBack-6            	    2370	    147112 ns/op	  240171 B/op	   10008 allocs/op
+BenchmarkStackPushPop-6                  	25335310	        13.76 ns/op	      24 B/op	       1 allocs/op
+BenchmarkQueuePushPop-6                  	25520223	        14.30 ns/op	      32 B/op	       1 allocs/op
+BenchmarkHashTablePut-6                  	     667	    531306 ns/op	  747107 B/op	   10041 allocs/op
+BenchmarkHashTableGet/1000-6             	35742208	        10.02 ns/op	       0 B/op	       0 allocs/op
+BenchmarkHashTableGet/100000-6           	25806144	        13.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTreeInsert-6                    	     987	    349581 ns/op	  320410 B/op	   10020 allocs/op
+BenchmarkSerializeArray-6                	     168	   2179061 ns/op	 3548482 B/op	   10110 allocs/op
+PASS
+ok  	lr3/ds	5.385s

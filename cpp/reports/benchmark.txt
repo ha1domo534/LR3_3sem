@@ -1,0 +1,50 @@
+Unable to determine clock rate from sysctl: hw.cpufrequency: No such file or directory
+This does not affect benchmark measurements, only the metadata output.
+2026-11-28T16:05:16+07:00
+Running ./build/ds_bench
+Run on (6 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x6)
+Load Average: 4.49, 3.49, 3.88
+-----------------------------------------------------------------------
+Benchmark                             Time             CPU   Iterations
+-----------------------------------------------------------------------
+BM_ArrayPushBack/100                569 ns          568 ns       389349
+BM_ArrayPushBack/1000              4211 ns         4206 ns        65302
+BM_ArrayPushBack/10000            55659 ns        55514 ns         5161
+BM_ArrayPushBack/100000          493965 ns       493212 ns          551
+BM_ArrayPushBack_BigO              4.95 N          4.94 N    
+BM_ArrayPushBack_RMS                  2 %             2 %    
+BM_ArrayInsertFront/256           26198 ns        26156 ns        11201
+BM_ArrayInsertFront/1024         398191 ns       397282 ns          618
+BM_ArrayInsertFront/4096        6521272 ns      6510256 ns           43
+BM_ArrayInsertFront/16384     113996542 ns    113882500 ns            2
+BM_ArrayInsertFront_BigO           0.42 N^2        0.42 N^2  
+BM_ArrayInsertFront_RMS               1 %             1 %    
+BM_SinglyListPushBack/100          2174 ns         2172 ns       126189
+BM_SinglyListPushBack/1000        22260 ns        22221 ns        12879
+BM_SinglyListPushBack/10000      221976 ns       221816 ns         1282
+BM_SinglyListPushBack/100000    2166258 ns      2163308 ns          130
+BM_SinglyListPushBack_BigO        21.67 N         21.64 N    
+BM_SinglyListPushBack_RMS             0 %             0 %    
+BM_DoublyListPopBack/10000       135733 ns       135558 ns         2051
+BM_StackPushPop                    28.0 ns         28.0 ns     10214132
+BM_QueuePushPop                    27.5 ns         27.5 ns     10067235
+BM_HashTablePut/100                4944 ns         4937 ns        56930
+BM_HashTablePut/1000              52547 ns        52481 ns         5317
+BM_HashTablePut/10000            595566 ns       595130 ns          477
+BM_HashTablePut/100000          8190397 ns      8180765 ns           34
+BM_HashTablePut_BigO              81.68 N         81.58 N    
+BM_HashTablePut_RMS                   5 %             5 %    
+BM_HashTableGet/1000               14.5 ns         14.5 ns     19182681
+BM_HashTableGet/100000             17.4 ns         17.4 ns     16696084
+BM_TreeInsert/100                  2890 ns         2884 ns        98755
+BM_TreeInsert/1000                29430 ns        29408 ns         9798
+BM_TreeInsert/10000              334402 ns       334032 ns          831
+BM_TreeInsert/100000            3563539 ns      3560316 ns           76
+BM_TreeInsert_BigO                 2.15 NlgN       2.15 NlgN 
+BM_TreeInsert_RMS                     3 %             3 %    
+BM_SerializeArray/1000            48232 ns        47428 ns         6921 bytes_per_second=321.728Mi/s
+BM_SerializeArray/100000        5996879 ns      5857511 ns           47 bytes_per_second=260.5Mi/s

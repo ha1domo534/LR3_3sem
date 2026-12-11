@@ -1,0 +1,1176 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>ds: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lr3/ds/array.go (97.6%)</option>
+				
+				<option value="file1">lr3/ds/container.go (96.6%)</option>
+				
+				<option value="file2">lr3/ds/hash_table.go (100.0%)</option>
+				
+				<option value="file3">lr3/ds/lists.go (100.0%)</option>
+				
+				<option value="file4">lr3/ds/stack_queue.go (100.0%)</option>
+				
+				<option value="file5">lr3/ds/tree.go (98.3%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">no coverage</span>
+				<span class="cov1">low coverage</span>
+				<span class="cov2">*</span>
+				<span class="cov3">*</span>
+				<span class="cov4">*</span>
+				<span class="cov5">*</span>
+				<span class="cov6">*</span>
+				<span class="cov7">*</span>
+				<span class="cov8">*</span>
+				<span class="cov9">*</span>
+				<span class="cov10">high coverage</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package ds
+
+// Array — динамический массив строк с удвоением ёмкости.
+type Array struct {
+        data []string
+        size int
+}
+
+const initialCapacity = 4
+
+// NewArray создаёт пустой массив.
+func NewArray() *Array <span class="cov3" title="5">{ return &amp;Array{data: make([]string, initialCapacity)} }</span>
+
+func (a *Array) grow() <span class="cov4" title="7">{
+        bigger := make([]string, max(len(a.data)*2, initialCapacity))
+        copy(bigger, a.data[:a.size])
+        a.data = bigger
+}</span>
+
+// PushBack добавляет элемент в конец, амортизированно O(1).
+func (a *Array) PushBack(v string) <span class="cov9" title="115">{
+        if a.size == len(a.data) </span><span class="cov4" title="7">{
+                a.grow()
+        }</span>
+        <span class="cov9" title="115">a.data[a.size] = v
+        a.size++</span>
+}
+
+// Insert вставляет элемент в позицию index (0..Size), O(n).
+func (a *Array) Insert(index int, v string) error <span class="cov3" title="4">{
+        if index &lt; 0 || index &gt; a.size </span><span class="cov2" title="2">{
+                return ErrIndex
+        }</span>
+        <span class="cov2" title="2">if a.size == len(a.data) </span><span class="cov0" title="0">{
+                a.grow()
+        }</span>
+        <span class="cov2" title="2">copy(a.data[index+1:a.size+1], a.data[index:a.size])
+        a.data[index] = v
+        a.size++
+        return nil</span>
+}
+
+// Erase удаляет элемент с индексом index, O(n).
+func (a *Array) Erase(index int) error <span class="cov2" title="2">{
+        if index &lt; 0 || index &gt;= a.size </span><span class="cov1" title="1">{
+                return ErrIndex
+        }</span>
+        <span class="cov1" title="1">copy(a.data[index:], a.data[index+1:a.size])
+        a.size--
+        a.data[a.size] = ""
+        return nil</span>
+}
+
+// Get возвращает элемент по индексу, O(1).
+func (a *Array) Get(index int) (string, error) <span class="cov2" title="3">{
+        if index &lt; 0 || index &gt;= a.size </span><span class="cov1" title="1">{
+                return "", ErrIndex
+        }</span>
+        <span class="cov2" title="2">return a.data[index], nil</span>
+}
+
+// Set заменяет элемент по индексу.
+func (a *Array) Set(index int, v string) error <span class="cov2" title="2">{
+        if index &lt; 0 || index &gt;= a.size </span><span class="cov1" title="1">{
+                return ErrIndex
+        }</span>
+        <span class="cov1" title="1">a.data[index] = v
+        return nil</span>
+}
+
+// Find возвращает индекс первого вхождения или -1.
+func (a *Array) Find(v string) int <span class="cov2" title="3">{
+        for i := 0; i &lt; a.size; i++ </span><span class="cov10" title="205">{
+                if a.data[i] == v </span><span class="cov2" title="2">{
+                        return i
+                }</span>
+        }
+        <span class="cov1" title="1">return -1</span>
+}
+
+// Capacity — текущая ёмкость.
+func (a *Array) Capacity() int <span class="cov1" title="1">{ return len(a.data) }</span>
+
+// Size — число элементов.
+func (a *Array) Size() int <span class="cov3" title="4">{ return a.size }</span>
+
+// Clear удаляет все элементы.
+func (a *Array) Clear() <span class="cov2" title="2">{ a.data, a.size = make([]string, initialCapacity), 0 }</span>
+
+// Items возвращает копию элементов.
+func (a *Array) Items() []string <span class="cov4" title="6">{ return append([]string{}, a.data[:a.size]...) }</span>
+
+// TypeName — имя типа для сериализации.
+func (a *Array) TypeName() string <span class="cov4" title="10">{ return "array" }</span>
+
+// Restore заменяет содержимое.
+func (a *Array) Restore(items []string) error <span class="cov1" title="1">{
+        a.Clear()
+        for _, v := range items </span><span class="cov4" title="7">{
+                a.PushBack(v)
+        }</span>
+        <span class="cov1" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Package ds содержит абстрактные структуры данных ЛР1–ЛР2, оформленные
+// как типы с закрытыми полями и открытыми методами, и их текстовую
+// сериализацию в формате JSON.
+package ds
+
+import (
+        "encoding/json"
+        "errors"
+        "fmt"
+        "io"
+        "os"
+)
+
+// Ошибки операций над структурами.
+var (
+        ErrEmpty     = errors.New("ds: структура пуста")
+        ErrIndex     = errors.New("ds: индекс вне диапазона")
+        ErrFormat    = errors.New("ds: неверный формат данных")
+        ErrWrongType = errors.New("ds: тип в файле не совпадает")
+)
+
+// Container — общий интерфейс всех структур.
+type Container interface {
+        // Size возвращает число элементов.
+        Size() int
+        // Clear удаляет все элементы.
+        Clear()
+        // Items возвращает содержимое в порядке, достаточном для восстановления.
+        Items() []string
+        // TypeName — имя типа, записываемое в файл.
+        TypeName() string
+        // Restore заменяет содержимое элементами, полученными из Items.
+        Restore(items []string) error
+}
+
+// document — текстовое представление структуры:
+//
+//        {"format": "ds-text-1", "type": "stack", "items": ["a", "b"]}
+type document struct {
+        Format string   `json:"format"`
+        Type   string   `json:"type"`
+        Items  []string `json:"items"`
+}
+
+const formatVersion = "ds-text-1"
+
+// Save записывает структуру в текстовом формате JSON.
+func Save(c Container, w io.Writer) error <span class="cov8" title="10">{
+        enc := json.NewEncoder(w)
+        enc.SetIndent("", "  ")
+        items := c.Items()
+        if items == nil </span><span class="cov0" title="0">{
+                items = []string{}
+        }</span>
+        <span class="cov8" title="10">return enc.Encode(document{Format: formatVersion, Type: c.TypeName(), Items: items})</span>
+}
+
+// Load читает структуру из текстового формата. При ошибке содержимое
+// контейнера не изменяется.
+func Load(c Container, r io.Reader) error <span class="cov10" title="16">{
+        var doc document
+        dec := json.NewDecoder(r)
+        dec.DisallowUnknownFields()
+        if err := dec.Decode(&amp;doc); err != nil </span><span class="cov5" title="4">{
+                return fmt.Errorf("%w: %v", ErrFormat, err)
+        }</span>
+        <span class="cov9" title="12">if doc.Format != formatVersion </span><span class="cov1" title="1">{
+                return fmt.Errorf("%w: версия %q", ErrFormat, doc.Format)
+        }</span>
+        <span class="cov8" title="11">if doc.Type != c.TypeName() </span><span class="cov1" title="1">{
+                return fmt.Errorf("%w: ожидался %s, получен %s", ErrWrongType, c.TypeName(), doc.Type)
+        }</span>
+        <span class="cov8" title="10">return c.Restore(doc.Items)</span>
+}
+
+// SaveFile записывает структуру в файл.
+func SaveFile(c Container, path string) (err error) <span class="cov3" title="2">{
+        f, err := os.Create(path)
+        if err != nil </span><span class="cov1" title="1">{
+                return err
+        }</span>
+        <span class="cov1" title="1">defer func() </span><span class="cov1" title="1">{
+                if cerr := f.Close(); err == nil </span><span class="cov1" title="1">{
+                        err = cerr
+                }</span>
+        }()
+        <span class="cov1" title="1">return Save(c, f)</span>
+}
+
+// LoadFile читает структуру из файла.
+func LoadFile(c Container, path string) error <span class="cov3" title="2">{
+        f, err := os.Open(path)
+        if err != nil </span><span class="cov1" title="1">{
+                return err
+        }</span>
+        <span class="cov1" title="1">defer func() </span><span class="cov1" title="1">{ _ = f.Close() }</span>()
+        <span class="cov1" title="1">return Load(c, f)</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package ds
+
+import "fmt"
+
+// HashTable — хеш-таблица «строка -&gt; строка», метод цепочек (из ЛР2).
+// Хеш-функция FNV-1a, таблица удваивается при загрузке выше 0,75.
+type HashTable struct {
+        buckets []*hNode
+        size    int
+}
+
+type hNode struct {
+        key, value string
+        next       *hNode
+}
+
+const defaultBuckets = 16
+
+// NewHashTable создаёт таблицу с заданным числом корзин.
+func NewHashTable(buckets int) *HashTable <span class="cov2" title="5">{
+        if buckets &lt;= 0 </span><span class="cov1" title="3">{
+                buckets = defaultBuckets
+        }</span>
+        <span class="cov2" title="5">return &amp;HashTable{buckets: make([]*hNode, buckets)}</span>
+}
+
+// Hash — 64-битная FNV-1a.
+func Hash(key string) uint64 <span class="cov9" title="27387">{
+        h := uint64(14695981039346656037)
+        for i := 0; i &lt; len(key); i++ </span><span class="cov10" title="79971">{
+                h ^= uint64(key[i])
+                h *= 1099511628211
+        }</span>
+        <span class="cov9" title="27387">return h</span>
+}
+
+func (t *HashTable) index(key string) int <span class="cov9" title="27385">{ return int(Hash(key) % uint64(len(t.buckets))) }</span>
+
+func (t *HashTable) find(key string) *hNode <span class="cov8" title="14446">{
+        for p := t.buckets[t.index(key)]; p != nil; p = p.next </span><span class="cov8" title="10566">{
+                if p.key == key </span><span class="cov8" title="6576">{
+                        return p
+                }</span>
+        }
+        <span class="cov8" title="7870">return nil</span>
+}
+
+// Put вставляет или заменяет значение; true — если ключ новый.
+func (t *HashTable) Put(key, value string) bool <span class="cov8" title="7751">{
+        if n := t.find(key); n != nil </span><span class="cov7" title="3301">{
+                n.value = value
+                return false
+        }</span>
+        <span class="cov7" title="4450">if (t.size+1)*4 &gt; len(t.buckets)*3 </span><span class="cov3" title="16">{
+                t.rehash(len(t.buckets) * 2)
+        }</span>
+        <span class="cov7" title="4450">i := t.index(key)
+        t.buckets[i] = &amp;hNode{key: key, value: value, next: t.buckets[i]}
+        t.size++
+        return true</span>
+}
+
+// Get возвращает значение и признак наличия ключа.
+func (t *HashTable) Get(key string) (string, bool) <span class="cov8" title="6694">{
+        if n := t.find(key); n != nil </span><span class="cov7" title="3274">{
+                return n.value, true
+        }</span>
+        <span class="cov7" title="3420">return "", false</span>
+}
+
+// Contains проверяет наличие ключа.
+func (t *HashTable) Contains(key string) bool <span class="cov1" title="1">{ return t.find(key) != nil }</span>
+
+// Remove удаляет ключ.
+func (t *HashTable) Remove(key string) bool <span class="cov8" title="6575">{
+        i := t.index(key)
+        var prev *hNode
+        for p := t.buckets[i]; p != nil; prev, p = p, p.next </span><span class="cov7" title="4857">{
+                if p.key != key </span><span class="cov6" title="1669">{
+                        continue</span>
+                }
+                <span class="cov7" title="3188">if prev == nil </span><span class="cov7" title="2665">{
+                        t.buckets[i] = p.next
+                }</span> else<span class="cov5" title="523"> {
+                        prev.next = p.next
+                }</span>
+                <span class="cov7" title="3188">t.size--
+                return true</span>
+        }
+        <span class="cov7" title="3387">return false</span>
+}
+
+func (t *HashTable) rehash(buckets int) <span class="cov3" title="16">{
+        old := t.buckets
+        t.buckets = make([]*hNode, buckets)
+        for _, head := range old </span><span class="cov7" title="2552">{
+                for p := head; p != nil; </span><span class="cov7" title="1914">{
+                        next := p.next
+                        i := t.index(p.key)
+                        p.next = t.buckets[i]
+                        t.buckets[i] = p
+                        p = next
+                }</span>
+        }
+}
+
+// Keys возвращает все ключи.
+func (t *HashTable) Keys() []string <span class="cov1" title="1">{
+        out := make([]string, 0, t.size)
+        for _, head := range t.buckets </span><span class="cov7" title="2048">{
+                for p := head; p != nil; p = p.next </span><span class="cov6" title="1000">{
+                        out = append(out, p.key)
+                }</span>
+        }
+        <span class="cov1" title="1">return out</span>
+}
+
+// BucketCount — число корзин.
+func (t *HashTable) BucketCount() int <span class="cov1" title="1">{ return len(t.buckets) }</span>
+
+// LoadFactor — коэффициент заполнения.
+func (t *HashTable) LoadFactor() float64 <span class="cov1" title="1">{ return float64(t.size) / float64(len(t.buckets)) }</span>
+
+// Size — число ключей.
+func (t *HashTable) Size() int <span class="cov1" title="3">{ return t.size }</span>
+
+// Clear удаляет все ключи.
+func (t *HashTable) Clear() <span class="cov1" title="2">{ t.buckets, t.size = make([]*hNode, defaultBuckets), 0 }</span>
+
+// Items — пары ключ, значение подряд.
+func (t *HashTable) Items() []string <span class="cov1" title="3">{
+        out := make([]string, 0, 2*t.size)
+        for _, head := range t.buckets </span><span class="cov4" title="48">{
+                for p := head; p != nil; p = p.next </span><span class="cov3" title="21">{
+                        out = append(out, p.key, p.value)
+                }</span>
+        }
+        <span class="cov1" title="3">return out</span>
+}
+
+// TypeName — имя типа для сериализации.
+func (t *HashTable) TypeName() string <span class="cov2" title="7">{ return "hash_table" }</span>
+
+// Restore заменяет содержимое; число элементов должно быть чётным.
+func (t *HashTable) Restore(items []string) error <span class="cov1" title="2">{
+        if len(items)%2 != 0 </span><span class="cov1" title="1">{
+                return fmt.Errorf("%w: нечётное число элементов", ErrFormat)
+        }</span>
+        <span class="cov1" title="1">t.Clear()
+        for i := 0; i &lt; len(items); i += 2 </span><span class="cov2" title="7">{
+                t.Put(items[i], items[i+1])
+        }</span>
+        <span class="cov1" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package ds
+
+// SinglyList — односвязный список с указателями на голову и хвост.
+type SinglyList struct {
+        head, tail *sNode
+        size       int
+}
+
+type sNode struct {
+        value string
+        next  *sNode
+}
+
+// NewSinglyList создаёт пустой список.
+func NewSinglyList() *SinglyList <span class="cov2" title="5">{ return &amp;SinglyList{} }</span>
+
+// PushFront добавляет элемент в начало, O(1).
+func (l *SinglyList) PushFront(v string) <span class="cov3" title="19">{
+        l.head = &amp;sNode{value: v, next: l.head}
+        if l.tail == nil </span><span class="cov1" title="3">{
+                l.tail = l.head
+        }</span>
+        <span class="cov3" title="19">l.size++</span>
+}
+
+// PushBack добавляет элемент в конец, O(1).
+func (l *SinglyList) PushBack(v string) <span class="cov3" title="19">{
+        n := &amp;sNode{value: v}
+        if l.tail != nil </span><span class="cov3" title="13">{
+                l.tail.next = n
+        }</span> else<span class="cov2" title="6"> {
+                l.head = n
+        }</span>
+        <span class="cov3" title="19">l.tail = n
+        l.size++</span>
+}
+
+// InsertAfter вставляет v после первого вхождения target.
+func (l *SinglyList) InsertAfter(target, v string) bool <span class="cov1" title="3">{
+        for p := l.head; p != nil; p = p.next </span><span class="cov3" title="12">{
+                if p.value == target </span><span class="cov1" title="2">{
+                        p.next = &amp;sNode{value: v, next: p.next}
+                        if l.tail == p </span><span class="cov1" title="1">{
+                                l.tail = p.next
+                        }</span>
+                        <span class="cov1" title="2">l.size++
+                        return true</span>
+                }
+        }
+        <span class="cov1" title="1">return false</span>
+}
+
+// InsertBefore вставляет v перед первым вхождением target.
+func (l *SinglyList) InsertBefore(target, v string) bool <span class="cov1" title="3">{
+        if l.head != nil &amp;&amp; l.head.value == target </span><span class="cov1" title="1">{
+                l.PushFront(v)
+                return true
+        }</span>
+        <span class="cov1" title="2">for p := l.head; p != nil &amp;&amp; p.next != nil; p = p.next </span><span class="cov3" title="11">{
+                if p.next.value == target </span><span class="cov1" title="1">{
+                        p.next = &amp;sNode{value: v, next: p.next}
+                        l.size++
+                        return true
+                }</span>
+        }
+        <span class="cov1" title="1">return false</span>
+}
+
+// PopFront удаляет и возвращает первый элемент, O(1).
+func (l *SinglyList) PopFront() (string, error) <span class="cov2" title="5">{
+        if l.head == nil </span><span class="cov1" title="2">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov1" title="3">v := l.head.value
+        l.head = l.head.next
+        if l.head == nil </span><span class="cov1" title="1">{
+                l.tail = nil
+        }</span>
+        <span class="cov1" title="3">l.size--
+        return v, nil</span>
+}
+
+// PopBack удаляет и возвращает последний элемент, O(n).
+func (l *SinglyList) PopBack() (string, error) <span class="cov2" title="5">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov2" title="4">if l.head == l.tail </span><span class="cov1" title="1">{
+                return l.PopFront()
+        }</span>
+        <span class="cov1" title="3">p := l.head
+        for p.next != l.tail </span><span class="cov1" title="3">{
+                p = p.next
+        }</span>
+        <span class="cov1" title="3">v := l.tail.value
+        p.next, l.tail = nil, p
+        l.size--
+        return v, nil</span>
+}
+
+// RemoveValue удаляет первое вхождение v.
+func (l *SinglyList) RemoveValue(v string) bool <span class="cov2" title="4">{
+        var prev *sNode
+        for p := l.head; p != nil; prev, p = p, p.next </span><span class="cov3" title="14">{
+                if p.value != v </span><span class="cov3" title="11">{
+                        continue</span>
+                }
+                <span class="cov1" title="3">if prev == nil </span><span class="cov1" title="2">{
+                        l.head = p.next
+                }</span> else<span class="cov1" title="1"> {
+                        prev.next = p.next
+                }</span>
+                <span class="cov1" title="3">if l.tail == p </span><span class="cov1" title="2">{
+                        l.tail = prev
+                }</span>
+                <span class="cov1" title="3">l.size--
+                return true</span>
+        }
+        <span class="cov1" title="1">return false</span>
+}
+
+// Contains проверяет наличие элемента, O(n).
+func (l *SinglyList) Contains(v string) bool <span class="cov1" title="2">{
+        for p := l.head; p != nil; p = p.next </span><span class="cov3" title="13">{
+                if p.value == v </span><span class="cov1" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov1" title="1">return false</span>
+}
+
+// Front возвращает первый элемент.
+func (l *SinglyList) Front() (string, error) <span class="cov2" title="5">{
+        if l.head == nil </span><span class="cov1" title="2">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov1" title="3">return l.head.value, nil</span>
+}
+
+// Back возвращает последний элемент.
+func (l *SinglyList) Back() (string, error) <span class="cov2" title="4">{
+        if l.tail == nil </span><span class="cov1" title="1">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov1" title="3">return l.tail.value, nil</span>
+}
+
+// At возвращает элемент по индексу, O(n).
+func (l *SinglyList) At(index int) (string, error) <span class="cov2" title="8">{
+        if index &lt; 0 || index &gt;= l.size </span><span class="cov1" title="1">{
+                return "", ErrIndex
+        }</span>
+        <span class="cov2" title="7">p := l.head
+        for ; index &gt; 0; index-- </span><span class="cov3" title="21">{
+                p = p.next
+        }</span>
+        <span class="cov2" title="7">return p.value, nil</span>
+}
+
+// Size — число элементов.
+func (l *SinglyList) Size() int <span class="cov2" title="8">{ return l.size }</span>
+
+// Clear удаляет все элементы.
+func (l *SinglyList) Clear() <span class="cov2" title="5">{ l.head, l.tail, l.size = nil, nil, 0 }</span>
+
+// Items — элементы от головы к хвосту.
+func (l *SinglyList) Items() []string <span class="cov3" title="11">{
+        out := make([]string, 0, l.size)
+        for p := l.head; p != nil; p = p.next </span><span class="cov4" title="62">{
+                out = append(out, p.value)
+        }</span>
+        <span class="cov3" title="11">return out</span>
+}
+
+// TypeName — имя типа для сериализации.
+func (l *SinglyList) TypeName() string <span class="cov2" title="9">{ return "singly_list" }</span>
+
+// Restore заменяет содержимое.
+func (l *SinglyList) Restore(items []string) error <span class="cov1" title="2">{
+        l.Clear()
+        for _, v := range items </span><span class="cov2" title="7">{
+                l.PushBack(v)
+        }</span>
+        <span class="cov1" title="2">return nil</span>
+}
+
+// DoublyList — двусвязный список: операции в обоих концах O(1).
+type DoublyList struct {
+        head, tail *dNode
+        size       int
+}
+
+type dNode struct {
+        value      string
+        prev, next *dNode
+}
+
+// NewDoublyList создаёт пустой список.
+func NewDoublyList() *DoublyList <span class="cov1" title="3">{ return &amp;DoublyList{} }</span>
+
+// PushFront добавляет элемент в начало.
+func (l *DoublyList) PushFront(v string) <span class="cov2" title="9">{
+        n := &amp;dNode{value: v, next: l.head}
+        if l.head != nil </span><span class="cov2" title="8">{
+                l.head.prev = n
+        }</span> else<span class="cov1" title="1"> {
+                l.tail = n
+        }</span>
+        <span class="cov2" title="9">l.head = n
+        l.size++</span>
+}
+
+// PushBack добавляет элемент в конец.
+func (l *DoublyList) PushBack(v string) <span class="cov9" title="19964">{
+        n := &amp;dNode{value: v, prev: l.tail}
+        if l.tail != nil </span><span class="cov9" title="19549">{
+                l.tail.next = n
+        }</span> else<span class="cov6" title="415"> {
+                l.head = n
+        }</span>
+        <span class="cov9" title="19964">l.tail = n
+        l.size++</span>
+}
+
+func (l *DoublyList) find(v string) *dNode <span class="cov3" title="12">{
+        for p := l.head; p != nil; p = p.next </span><span class="cov4" title="53">{
+                if p.value == v </span><span class="cov2" title="8">{
+                        return p
+                }</span>
+        }
+        <span class="cov2" title="4">return nil</span>
+}
+
+// InsertAfter вставляет v после первого вхождения target.
+func (l *DoublyList) InsertAfter(target, v string) bool <span class="cov1" title="3">{
+        p := l.find(target)
+        if p == nil </span><span class="cov1" title="1">{
+                return false
+        }</span>
+        <span class="cov1" title="2">if p == l.tail </span><span class="cov1" title="1">{
+                l.PushBack(v)
+                return true
+        }</span>
+        <span class="cov1" title="1">n := &amp;dNode{value: v, prev: p, next: p.next}
+        p.next.prev = n
+        p.next = n
+        l.size++
+        return true</span>
+}
+
+// InsertBefore вставляет v перед первым вхождением target.
+func (l *DoublyList) InsertBefore(target, v string) bool <span class="cov1" title="3">{
+        p := l.find(target)
+        if p == nil </span><span class="cov1" title="1">{
+                return false
+        }</span>
+        <span class="cov1" title="2">if p == l.head </span><span class="cov1" title="1">{
+                l.PushFront(v)
+                return true
+        }</span>
+        <span class="cov1" title="1">n := &amp;dNode{value: v, prev: p.prev, next: p}
+        p.prev.next = n
+        p.prev = n
+        l.size++
+        return true</span>
+}
+
+func (l *DoublyList) unlink(n *dNode) <span class="cov9" title="19937">{
+        if n.prev != nil </span><span class="cov2" title="4">{
+                n.prev.next = n.next
+        }</span> else<span class="cov9" title="19933"> {
+                l.head = n.next
+        }</span>
+        <span class="cov9" title="19937">if n.next != nil </span><span class="cov9" title="19526">{
+                n.next.prev = n.prev
+        }</span> else<span class="cov6" title="411"> {
+                l.tail = n.prev
+        }</span>
+        <span class="cov9" title="19937">l.size--</span>
+}
+
+// PopFront удаляет и возвращает первый элемент.
+func (l *DoublyList) PopFront() (string, error) <span class="cov9" title="19932">{
+        if l.head == nil </span><span class="cov1" title="2">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov9" title="19930">v := l.head.value
+        l.unlink(l.head)
+        return v, nil</span>
+}
+
+// PopBack удаляет и возвращает последний элемент.
+func (l *DoublyList) PopBack() (string, error) <span class="cov2" title="5">{
+        if l.tail == nil </span><span class="cov1" title="1">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov2" title="4">v := l.tail.value
+        l.unlink(l.tail)
+        return v, nil</span>
+}
+
+// RemoveValue удаляет первое вхождение v.
+func (l *DoublyList) RemoveValue(v string) bool <span class="cov2" title="4">{
+        p := l.find(v)
+        if p == nil </span><span class="cov1" title="1">{
+                return false
+        }</span>
+        <span class="cov1" title="3">l.unlink(p)
+        return true</span>
+}
+
+// Contains проверяет наличие элемента.
+func (l *DoublyList) Contains(v string) bool <span class="cov1" title="2">{ return l.find(v) != nil }</span>
+
+// Front возвращает первый элемент.
+func (l *DoublyList) Front() (string, error) <span class="cov2" title="4">{
+        if l.head == nil </span><span class="cov1" title="1">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov1" title="3">return l.head.value, nil</span>
+}
+
+// Back возвращает последний элемент.
+func (l *DoublyList) Back() (string, error) <span class="cov2" title="5">{
+        if l.tail == nil </span><span class="cov1" title="1">{
+                return "", ErrEmpty
+        }</span>
+        <span class="cov2" title="4">return l.tail.value, nil</span>
+}
+
+// At возвращает элемент по индексу, проходя от ближайшего конца.
+func (l *DoublyList) At(index int) (string, error) <span class="cov2" title="8">{
+        if index &lt; 0 || index &gt;= l.size </span><span class="cov1" title="1">{
+                return "", ErrIndex
+        }</span>
+        <span class="cov2" title="7">if index &lt; l.size/2 </span><span class="cov1" title="3">{
+                p := l.head
+                for ; index &gt; 0; index-- </span><span class="cov1" title="3">{
+                        p = p.next
+                }</span>
+                <span class="cov1" title="3">return p.value, nil</span>
+        }
+        <span class="cov2" title="4">p := l.tail
+        for i := l.size - 1; i &gt; index; i-- </span><span class="cov2" title="6">{
+                p = p.prev
+        }</span>
+        <span class="cov2" title="4">return p.value, nil</span>
+}
+
+// ItemsReversed — элементы от хвоста к голове.
+func (l *DoublyList) ItemsReversed() []string <span class="cov1" title="1">{
+        out := make([]string, 0, l.size)
+        for p := l.tail; p != nil; p = p.prev </span><span class="cov1" title="3">{
+                out = append(out, p.value)
+        }</span>
+        <span class="cov1" title="1">return out</span>
+}
+
+// Size — число элементов.
+func (l *DoublyList) Size() int <span class="cov10" title="20137">{ return l.size }</span>
+
+// Clear удаляет все элементы.
+func (l *DoublyList) Clear() <span class="cov2" title="5">{ l.head, l.tail, l.size = nil, nil, 0 }</span>
+
+// Items — элементы от головы к хвосту.
+func (l *DoublyList) Items() []string <span class="cov3" title="13">{
+        out := make([]string, 0, l.size)
+        for p := l.head; p != nil; p = p.next </span><span class="cov4" title="67">{
+                out = append(out, p.value)
+        }</span>
+        <span class="cov3" title="13">return out</span>
+}
+
+// TypeName — имя типа для сериализации.
+func (l *DoublyList) TypeName() string <span class="cov2" title="7">{ return "doubly_list" }</span>
+
+// Restore заменяет содержимое.
+func (l *DoublyList) Restore(items []string) error <span class="cov1" title="1">{
+        l.Clear()
+        for _, v := range items </span><span class="cov2" title="7">{
+                l.PushBack(v)
+        }</span>
+        <span class="cov1" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package ds
+
+// Stack — стек на основе односвязного списка (композиция), push и pop за O(1).
+type Stack struct {
+        items SinglyList
+}
+
+// NewStack создаёт пустой стек.
+func NewStack() *Stack <span class="cov1" title="3">{ return &amp;Stack{} }</span>
+
+// Push кладёт элемент на вершину.
+func (s *Stack) Push(v string) <span class="cov3" title="17">{ s.items.PushFront(v) }</span>
+
+// Pop снимает элемент с вершины.
+func (s *Stack) Pop() (string, error) <span class="cov1" title="2">{ return s.items.PopFront() }</span>
+
+// Top возвращает вершину без удаления.
+func (s *Stack) Top() (string, error) <span class="cov1" title="2">{ return s.items.Front() }</span>
+
+// Size — число элементов.
+func (s *Stack) Size() int <span class="cov1" title="2">{ return s.items.Size() }</span>
+
+// Clear удаляет все элементы.
+func (s *Stack) Clear() <span class="cov1" title="2">{ s.items.Clear() }</span>
+
+// Items — элементы от вершины ко дну.
+func (s *Stack) Items() []string <span class="cov2" title="4">{ return s.items.Items() }</span>
+
+// TypeName — имя типа для сериализации.
+func (s *Stack) TypeName() string <span class="cov2" title="7">{ return "stack" }</span>
+
+// Restore заменяет содержимое; items идут от вершины ко дну.
+func (s *Stack) Restore(items []string) error <span class="cov1" title="1">{
+        s.Clear()
+        for i := len(items) - 1; i &gt;= 0; i-- </span><span class="cov2" title="7">{
+                s.Push(items[i])
+        }</span>
+        <span class="cov1" title="1">return nil</span>
+}
+
+// Queue — очередь на основе двусвязного списка, push и pop за O(1).
+type Queue struct {
+        items DoublyList
+}
+
+// NewQueue создаёт пустую очередь.
+func NewQueue() *Queue <span class="cov5" title="208">{ return &amp;Queue{} }</span>
+
+// Push добавляет элемент в хвост.
+func (q *Queue) Push(v string) <span class="cov9" title="19949">{ q.items.PushBack(v) }</span>
+
+// Pop извлекает элемент из головы.
+func (q *Queue) Pop() (string, error) <span class="cov9" title="19930">{ return q.items.PopFront() }</span>
+
+// Front возвращает первый элемент.
+func (q *Queue) Front() (string, error) <span class="cov1" title="1">{ return q.items.Front() }</span>
+
+// Back возвращает последний элемент.
+func (q *Queue) Back() (string, error) <span class="cov1" title="1">{ return q.items.Back() }</span>
+
+// Size — число элементов.
+func (q *Queue) Size() int <span class="cov10" title="20132">{ return q.items.Size() }</span>
+
+// Clear удаляет все элементы.
+func (q *Queue) Clear() <span class="cov1" title="3">{ q.items.Clear() }</span>
+
+// Items — элементы от головы к хвосту.
+func (q *Queue) Items() []string <span class="cov2" title="7">{ return q.items.Items() }</span>
+
+// TypeName — имя типа для сериализации.
+func (q *Queue) TypeName() string <span class="cov2" title="9">{ return "queue" }</span>
+
+// Restore заменяет содержимое.
+func (q *Queue) Restore(items []string) error <span class="cov1" title="2">{
+        q.Clear()
+        for _, v := range items </span><span class="cov2" title="9">{
+                q.Push(v)
+        }</span>
+        <span class="cov1" title="2">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package ds
+
+import "strconv"
+
+// CompleteBinaryTree — полное бинарное дерево (вариант дерева ЛР1).
+// Позиция узла с номером n (нумерация по уровням с 1) задаётся двоичной
+// записью n, поэтому вставка выполняется за O(log n).
+type CompleteBinaryTree struct {
+        root *tNode
+        size int
+}
+
+type tNode struct {
+        value       string
+        left, right *tNode
+}
+
+// NewCompleteBinaryTree создаёт пустое дерево.
+func NewCompleteBinaryTree() *CompleteBinaryTree <span class="cov1" title="3">{ return &amp;CompleteBinaryTree{} }</span>
+
+func (t *CompleteBinaryTree) nodeAt(position int) *tNode <span class="cov8" title="20537">{
+        if position &lt; 1 || position &gt; t.size </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov8" title="20537">bit := 1
+        for bit &lt;= position </span><span class="cov10" title="124341">{
+                bit &lt;&lt;= 1
+        }</span>
+        <span class="cov8" title="20537">cur := t.root
+        for bit &gt;&gt;= 2; bit &gt; 0 &amp;&amp; cur != nil; bit &gt;&gt;= 1 </span><span class="cov9" title="103804">{
+                if position&amp;bit != 0 </span><span class="cov9" title="48091">{
+                        cur = cur.right
+                }</span> else<span class="cov9" title="55713"> {
+                        cur = cur.left
+                }</span>
+        }
+        <span class="cov8" title="20537">return cur</span>
+}
+
+// Insert добавляет значение в первую свободную позицию последнего уровня.
+func (t *CompleteBinaryTree) Insert(v string) <span class="cov5" title="215">{
+        n := &amp;tNode{value: v}
+        t.size++
+        if t.size == 1 </span><span class="cov2" title="4">{
+                t.root = n
+                return
+        }</span>
+        <span class="cov5" title="211">parent := t.nodeAt(t.size / 2)
+        if t.size%2 == 0 </span><span class="cov4" title="106">{
+                parent.left = n
+        }</span> else<span class="cov4" title="105"> {
+                parent.right = n
+        }</span>
+}
+
+func (t *CompleteBinaryTree) find(v string) *tNode <span class="cov5" title="205">{
+        if t.root == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov5" title="205">queue := []*tNode{t.root}
+        for len(queue) &gt; 0 </span><span class="cov5" title="616">{
+                n := queue[0]
+                queue = queue[1:]
+                if n.value == v </span><span class="cov5" title="202">{
+                        return n
+                }</span>
+                <span class="cov5" title="414">if n.left != nil </span><span class="cov5" title="208">{
+                        queue = append(queue, n.left)
+                }</span>
+                <span class="cov5" title="414">if n.right != nil </span><span class="cov5" title="208">{
+                        queue = append(queue, n.right)
+                }</span>
+        }
+        <span class="cov1" title="3">return nil</span>
+}
+
+// Remove удаляет значение: на его место ставится значение последнего узла,
+// последний узел удаляется, дерево остаётся полным.
+func (t *CompleteBinaryTree) Remove(v string) bool <span class="cov5" title="201">{
+        target := t.find(v)
+        if target == nil </span><span class="cov1" title="1">{
+                return false
+        }</span>
+        <span class="cov5" title="200">if t.size == 1 </span><span class="cov1" title="1">{
+                t.root, t.size = nil, 0
+                return true
+        }</span>
+        <span class="cov5" title="199">last := t.nodeAt(t.size)
+        parent := t.nodeAt(t.size / 2)
+        target.value = last.value
+        if parent.right == last </span><span class="cov4" title="99">{
+                parent.right = nil
+        }</span> else<span class="cov4" title="100"> {
+                parent.left = nil
+        }</span>
+        <span class="cov5" title="199">t.size--
+        return true</span>
+}
+
+// Contains проверяет наличие значения.
+func (t *CompleteBinaryTree) Contains(v string) bool <span class="cov2" title="4">{ return t.find(v) != nil }</span>
+
+// Height — число уровней, O(log n).
+func (t *CompleteBinaryTree) Height() int <span class="cov1" title="3">{
+        h := 0
+        for n := t.size; n &gt; 0; n &gt;&gt;= 1 </span><span class="cov2" title="11">{
+                h++
+        }</span>
+        <span class="cov1" title="3">return h</span>
+}
+
+// IsComplete проверяет свойство полноты обходом в ширину.
+func (t *CompleteBinaryTree) IsComplete() bool <span class="cov5" title="394">{
+        if t.root == nil </span><span class="cov1" title="2">{
+                return true
+        }</span>
+        <span class="cov5" title="392">queue := []*tNode{t.root}
+        gap := false
+        for len(queue) &gt; 0 </span><span class="cov9" title="39774">{
+                n := queue[0]
+                queue = queue[1:]
+                for _, child := range []*tNode{n.left, n.right} </span><span class="cov9" title="79548">{
+                        if child == nil </span><span class="cov9" title="40165">{
+                                gap = true
+                                continue</span>
+                        }
+                        <span class="cov9" title="39383">if gap </span><span class="cov1" title="1">{
+                                return false
+                        }</span>
+                        <span class="cov9" title="39382">queue = append(queue, child)</span>
+                }
+        }
+        <span class="cov5" title="391">return true</span>
+}
+
+// LevelOrder — обход в ширину на очереди из этого же пакета (хранит номера узлов).
+func (t *CompleteBinaryTree) LevelOrder() []string <span class="cov5" title="204">{
+        out := make([]string, 0, t.size)
+        if t.root == nil </span><span class="cov1" title="1">{
+                return out
+        }</span>
+        <span class="cov5" title="203">q := NewQueue()
+        q.Push("1")
+        for q.Size() &gt; 0 </span><span class="cov8" title="19928">{
+                s, _ := q.Pop()
+                pos, _ := strconv.Atoi(s)
+                out = append(out, t.nodeAt(pos).value)
+                if 2*pos &lt;= t.size </span><span class="cov8" title="9912">{
+                        q.Push(strconv.Itoa(2 * pos))
+                }</span>
+                <span class="cov8" title="19928">if 2*pos+1 &lt;= t.size </span><span class="cov8" title="9813">{
+                        q.Push(strconv.Itoa(2*pos + 1))
+                }</span>
+        }
+        <span class="cov5" title="203">return out</span>
+}
+
+// Preorder — прямой обход (корень, левое, правое).
+func (t *CompleteBinaryTree) Preorder() []string <span class="cov1" title="1">{
+        var out []string
+        var walk func(*tNode)
+        walk = func(n *tNode) </span><span class="cov3" title="15">{
+                if n == nil </span><span class="cov2" title="8">{
+                        return
+                }</span>
+                <span class="cov2" title="7">out = append(out, n.value)
+                walk(n.left)
+                walk(n.right)</span>
+        }
+        <span class="cov1" title="1">walk(t.root)
+        return out</span>
+}
+
+// Inorder — симметричный обход (левое, корень, правое).
+func (t *CompleteBinaryTree) Inorder() []string <span class="cov1" title="1">{
+        var out []string
+        var walk func(*tNode)
+        walk = func(n *tNode) </span><span class="cov3" title="15">{
+                if n == nil </span><span class="cov2" title="8">{
+                        return
+                }</span>
+                <span class="cov2" title="7">walk(n.left)
+                out = append(out, n.value)
+                walk(n.right)</span>
+        }
+        <span class="cov1" title="1">walk(t.root)
+        return out</span>
+}
+
+// Postorder — обратный обход (левое, правое, корень).
+func (t *CompleteBinaryTree) Postorder() []string <span class="cov1" title="1">{
+        var out []string
+        var walk func(*tNode)
+        walk = func(n *tNode) </span><span class="cov3" title="15">{
+                if n == nil </span><span class="cov2" title="8">{
+                        return
+                }</span>
+                <span class="cov2" title="7">walk(n.left)
+                walk(n.right)
+                out = append(out, n.value)</span>
+        }
+        <span class="cov1" title="1">walk(t.root)
+        return out</span>
+}
+
+// Size — число узлов.
+func (t *CompleteBinaryTree) Size() int <span class="cov5" title="201">{ return t.size }</span>
+
+// Clear удаляет все узлы.
+func (t *CompleteBinaryTree) Clear() <span class="cov1" title="2">{ t.root, t.size = nil, 0 }</span>
+
+// Items — значения по уровням.
+func (t *CompleteBinaryTree) Items() []string <span class="cov1" title="3">{ return t.LevelOrder() }</span>
+
+// TypeName — имя типа для сериализации.
+func (t *CompleteBinaryTree) TypeName() string <span class="cov2" title="7">{ return "complete_binary_tree" }</span>
+
+// Restore заменяет содержимое значениями по уровням.
+func (t *CompleteBinaryTree) Restore(items []string) error <span class="cov1" title="1">{
+        t.Clear()
+        for _, v := range items </span><span class="cov2" title="7">{
+                t.Insert(v)
+        }</span>
+        <span class="cov1" title="1">return nil</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
